@@ -1,0 +1,23 @@
+<nav
+  class="floating-toolbar"
+  role="toolbar"
+  aria-orientation="vertical"
+  (mouseenter)="setExpanded(true)"
+  (mouseleave)="setExpanded(false)"
+  [class.is-expanded]="expanded"
+>
+  <button
+    *ngFor="let action of actions"
+    type="button"
+    class="floating-toolbar__button"
+    [attr.aria-label]="action.label"
+  >
+    <span
+      class="material-symbols-rounded floating-toolbar__icon"
+      aria-hidden="true"
+    >
+      {{ action.icon }}
+    </span>
+    <span class="floating-toolbar__label">{{ action.label }}</span>
+  </button>
+</nav>
